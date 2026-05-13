@@ -20,35 +20,43 @@
     <main>
 
     <!-- SEÇÃO DE CAMPANHA -->
+     {% if campanha and lote_ativo %}
         <section class="campanha">
 
-            <h2>Campanha de Pré-Venda - Chopp de Vinho</h2>
+            <h2>{{ campanha.nome }}</h2>
             
         <div class="descricao-campanha">
-            <p><strong>Produto:</strong> Chopp de Vinho Branco</p>
+            <p><strong>Produto:</strong> {{ campanha.produto }}</p>
             <p><strong>Atenção:</strong> Os preços dos lotes aumentam conforme eles são vendidos. Então não perca tempo e garanta já o seu!</p>
         </div>
 
             <!-- STATUS DA PRÉ-VENDA -->
              <div class="info-campanha">
-                <p><strong>Lote atual:</strong> Lote 1</p>
-                <p><strong>Preço atual:</strong> R$ 10,00 / litro</p>
-                <p><strong>Disponível no Lote atual:</strong> 200L restantes</p>
+                <p><strong>Lote atual:</strong> {{ lote_ativo.nome }}</p>
+                <p><strong>Preço atual:</strong> R$ {{ lote_ativo.preco_litro }} por litro</p>
+                <p><strong>Vendido no Lote atual:</strong> {{ lote_ativo.vendido }}L de {{ lote_ativo.quantidade }}L</p>
              </div>
 
              <!-- BARRA DE PROGRESSO -->
               <div class="progresso">
                 <p>Progresso da campanha:</p>
-                <progress value="100" max="1000"></progress>
-                <p>100L vendidos de 1000L</p>
+                <progress value="{{ total_vendido }}" max="{{ meta_total }}"></progress>
+                <p>{{ total_vendido }}L vendidos de {{ meta_total }}L</p>
               </div>
 
               <!-- BOTÃO -->
                <div class="acao">
-                <a href="campanha.html" class="botao"> Ver detalhes / Comprar</a>
-                </a>
+                <a href="{% url 'campanha' %}" class="botao">Ver detalhes da Campanha</a>
+                <a href="{% url 'comprar' %}" class="botao">Comprar agora</a>
                </div>
         </section>
+
+     {% else %}
+     <section class="alertas">
+        <h2>Nenhuma campanha disponível</h2>
+        <p>No momento não há campanha ou lote ativo disponível para compra.</p>
+     </section>
+     {% endif %}
     </main>
     
     <!-- RODAPÉ -->

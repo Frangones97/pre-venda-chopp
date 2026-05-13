@@ -32,12 +32,24 @@
         <section class="cards-dashboard">
             <article class="card">
                 <h3>Campanha Ativa</h3>
-                <p>{{ campanha.nome }}</p>
+                <p>
+                    {% if campanha %}
+                        {{ campanha.nome }}
+                    {% else %}
+                        Nenhuma campanha cadastrada
+                    {% endif %}
+                </p>
             </article>
 
             <article class="card">
                 <h3>Lote Atual</h3>
-                <p>{{ lote_ativo.nome }}</p>
+                <p>
+                    {% if lote_ativo %}
+                        {{ lote_ativo.nome }}
+                    {% else %}
+                        Nenhum lote ativo
+                    {% endif %}
+                </p>
             </article>
 
             <article class="card">
@@ -59,16 +71,21 @@
         <!-- INFORMAÇÕES DA CAMPANHA -->
         <section class="info-dashboard">
             <h2>Informações da Campanha</h2>
-            <p><strong>Produto:</strong> {{ campanha.produto }}</p>
-            <p><strong>Preço Atual:</strong>R$ {{ lote_ativo.preco_litro }} por litro</p>
-            <p><strong>Lote atual:</strong> {{ lote_ativo.nome }}</p>
-            <p><strong>Status da Campanha:</strong>Em andamento</p>
 
-            <div class="progresso">
-                <p>Progresso total da campanha:</p>
-                <progress value="{{ total_vendido }}" max="{{ meta_total }}"></progress>
-                <p>{{ total_vendido }}L vendidos de {{ meta_total }}L</p>
-            </div>
+            {% if campanha and lote_ativo %}
+                <p><strong>Produto:</strong> {{ campanha.produto }}</p>
+                <p><strong>Preço Atual:</strong> R$ {{ lote_ativo.preco_litro }} por litro</p>
+                <p><strong>Lote atual:</strong> {{ lote_ativo.nome }}</p>
+                <p><strong>Status da Campanha:</strong>Em andamento</p>
+
+                <div class="progresso">
+                    <p>Progresso total da campanha:</p>
+                    <progress value="{{ total_vendido }}" max="{{ meta_total }}"></progress>
+                    <p>{{ total_vendido }}L vendidos de {{ meta_total }}L</p>
+                </div>
+            {% else %}
+                <p>Nenhuma campanha ou lote ativo disponível no momento.</p>
+            {% endif %}
         </section>
 
         <!-- TABELA DE PEDIDOS RECENTES -->
@@ -86,26 +103,19 @@
                 </thead>
 
                 <tbody>
+                  {% for pedido in pedidos_recentes %}  
                     <tr>
-                        <td>João Silva</td>
-                        <td>Chopp de Vinho Branco</td>
-                        <td>50L</td>
-                        <td>R$ 500,00</td>
+                        <td>{{ pedido.nome_cliente }}</td>
+                        <td>{{ pedido.lote.campanha.produto }}</td>
+                        <td>{{ pedido.quantidade_litros }}L</td>
+                        <td>{{ pedido.valor_total }}</td>
                     </tr>
-
+                  {% empty %}
+                  
                     <tr>
-                        <td>Maria Souza </td>
-                        <td> Chopp de Vinho Branco</td>
-                        <td>30L</td>
-                        <td>R$ 300,00</td>
+                        <td colspan="4">Nenhum pedido realizado até o momento.</td>
                     </tr>
-
-                    <tr>
-                        <td>Carlos Lima</td>
-                        <td>Chopp de Vinho Branco</td>
-                        <td>20L</td>
-                        <td>R$ 200,00</td>
-                    </tr>
+                  {% endfor %}   
                 </tbody>
             </table>
         </section>
@@ -113,13 +123,22 @@
         <!-- ALERTAS / NOTIFICAÇÕES -->
         <section class="alertas">
             <h2>Alertas do Sistema</h2>
-            <p>O lote atual ainda está disponível.</p>
-            <p>Quando a meta de 300L for atingida, o próximo lote deverá ser liberado automáticamente.</p>
+
+            {% if lote_ativo %}
+                {% if lote_ativo.vendido >= lote_ativo.quantidade %}
+                    <p>O lote atual atingiu a meta. Execute a verificação para ativar o próximo lote</p>
+                {% else %}
+                    <p>O lote atual ainda está disponível.</p>
+                    <p>Quando a meta de {{ lote_ativo.quantidade }}L for atingida, o próximo lote deverá ser liberado automáticamente.</p>
+                {% endif %}
+            {% else %}
+                <p>No momento não existe lote ativo.</p>
+            {% endif %}
         </section>
 
         <!-- NAVEGAÇÃO -->
          <section class="navegacao-dashboard">
-            <a href="index.html" class="botao">Voltar para a página inicial</a>
+            <a href="{% url 'index' %}" class="botao">Voltar para a página inicial</a>
          </section>
 
     </main>
@@ -129,7 +148,7 @@
         <p>Projeto acadêmico - 2026</p>
      </footer>
 
-     <script src="./js/script.js"></script>
+     <script src="{% static 'js/script.js' %}"></script>
 </body>
 
 </html>

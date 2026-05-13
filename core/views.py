@@ -3,7 +3,24 @@ from django.contrib import messages
 from .models import Lote, Campanha, Pedido
 
 def index(request):
-    return render(request, 'index.html')
+    campanha = Campanha.objects.first()
+    lote_ativo = Lote.objects.filter(status='ativo').first()
+
+    total_vendido = 0
+    meta_total = 0
+
+    if campanha:
+        lotes = Lote.objects.filter(campanha=campanha)
+        total_vendido = sum(lote.vendido for lote in lotes)
+        meta_total = campanha.quantidade_total
+
+        return render(request, 'index.html', {
+            'campanha': campanha,
+            'lote_ativo': lote_ativo,
+            'total_vendido': total_vendido,
+            'meta_total': meta_total,
+        })
+    
 
 def lotes(request):
     if request.method == 'POST':
@@ -60,6 +77,7 @@ def dashboard(request):
     campanha = Campanha.objects.first()
     lote_ativo = Lote.objects.filter(status='ativo').first()
     lotes = Lote.objects.all()
+    pedidos_recentes = Pedido.objects.all().order_by('-data_pedido')[:5]
 
     total_vendido = sum(lote.vendido for lote in lotes)
     meta_total = campanha.quantidade_total if campanha else 0
@@ -75,6 +93,7 @@ def dashboard(request):
         'meta_total': meta_total,
         'faturamento_parcial': faturamento_parcial,
         'lotes': lotes,
+        'pedidos_recentes': pedidos_recentes,
     })
 
 def campanhas(request):
@@ -130,4 +149,23 @@ def comprar(request):
     
     return render(request, 'comprar.html', {
         'lote_ativo': lote_ativo
+    })
+
+def campanha(request):
+    campanha = Campanha.objects.first()
+    lote_ativo = Lote.objects.filter(status='ativo').first()
+
+    total_vendido = 0
+    meta_total = 0
+
+    if campanha:
+        lotes = Lote.objects.filter(campanha=campanha)
+        total_vendido = sum(lote.vendido for lote in lotes)
+        meta_total = campanha.quantidade_total
+
+    return render(request, 'campanha.html', {
+        'campanha': campanha,
+        'lote_ativo': lote_ativo,
+        'total_vendido': total_vendido,
+        'meta_total': meta_total,
     })

@@ -1,0 +1,76 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campanha - Pré-Venda de Chopp</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header>
+        <h1>Pré-Venda de Chopp de Vinho</h1>
+        <p>Confira os detalhes e faça o seu pedido.</p>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main>
+
+        <!-- APRESENTAÇÃO DA CAMPANHA -->
+        <section class="campanha-detalhe">
+            <h3>{{ campanha.nome }}</h3>
+            <p><strong>Produto:</strong> {{ campanha.produto }}</p>
+            <p><strong>Descrição:</strong> Delicioso chopp de vinho branco, refrescante e adoçicado, trazendo notas de
+                Lichia, perfeito para qualquer momento.</p>
+            <p>Aproveite a pré-venda e garanta o seu pedido antes da mudança de lote. Os preços aumentam conforme os
+                lotes são encerrados!</p>
+        </section>
+
+        <!-- INFORMAÇÕES DA PRÉ-VENDA -->
+        <section class="info-venda">
+            <h4>Informações da Pré-Venda</h4>
+        {% if lote_ativo %}    
+            <p><strong>Lote Atual:</strong> {{ lote_ativo.nome }}</p>
+            <p><strong>Preço atual:</strong> R$ {{ lote_ativo.preco_litro }} por litro</p>
+            <p><strong>Vendido no Lote atual:</strong> {{ lote_ativo.vendido }}L de {{ lote_ativo.quantidade }}L</p>
+        {% else %}
+            <p><strong>Status:</strong> Nenhum lote ativo no momento.</p>
+        {% endif %}    
+
+            <div class="progresso">
+                <p>Progresso da campanha:</p>
+                <progress value="{{ total_vendido }}" max="{{ meta_total }}"></progress>
+                <p>{{ total_vendido }}L vendidos de {{ meta_total}}</p>
+            </div>
+        </section>
+
+        <!-- BOTAO DE COMPRA -->
+        <section class="acao">
+            <h4>Se interessou pela Pré-Venda?</h4>
+            <p>Confira o lote atual disponível e realize agora o seu pedido na página de compra.</p>
+
+            <a href="{% url 'comprar' %}" class="botao">Comprar agora</a>
+            </form>
+        </section>
+
+
+        <!-- LINK DE VOLTA -->
+       <section class="navegacao-dashboard">
+            <a href="{% url 'index' %}" class="botao">Voltar para a página inicial</a>
+        </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <p>Projeto acadêmico - 2026</p>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+
+</html>
