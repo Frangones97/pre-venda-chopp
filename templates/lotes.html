@@ -1,0 +1,148 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lotes - Pré-Venda de Chopp</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header>
+        <h1>Gerenciamento de Lotes</h1>
+        <p>Organize os lotes, metas e preços da pré-venda de chopp de vinho.</p>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main>
+
+        {% if messages %}
+        <section class="mensagens">
+            {% for message in messages %}
+            <p class="mensagem {{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        <!-- APRESENTAÇÃO -->
+        <section class="painel-resumo">
+            <h2>Lotes da Campanha</h2>
+            <p>Área para definição dos lotes da campanha, informando a quantidade de litros, o preço por litro e o
+                status de cada etapa da pré-venda.</p>
+        </section>
+
+        <!-- FORMULÁRIO DE CADASTRO DE LOTE -->
+        <section class="formulario-lote">
+            <h2>Cadastrar Novo Lote</h2>
+
+            <form method="POST" action="{% url 'lotes' %}">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="campanha">Campanha:</label>
+                    <select name="campanha" id="campanha">
+                        <option value="">Selecione uma campanha</option>
+
+                        {% for campanha in campanhas %}
+
+                        <option value="{{ campanha.id}}">{{ campanha.nome}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="nome-lote">Nome do lote:</label>
+                    <input type="text" id="nome-lote" name="nome" placeholder="Ex: Lote 1">
+                </div>
+
+                <div class="form-group">
+                    <label for="quantidade-lote">Quantidade do lote em litros:</label>
+                    <input type="number" id="quantidade-lote" name="quantidade" placeholder="Ex: 300">
+                </div>
+
+                <div class="form-group">
+                    <label for="preco-litro">Preço por litro:</label>
+                    <input type="number" id="preco-litro" name="preco_litro" placeholder="Ex: 10.00" step="0.01">
+                </div>
+
+                <div class="form-group">
+                    <label for="status-lote">Status do lote:</label>
+                    <select name="status" id="status-lote">
+                        <option value="">Selecione o status</option>
+                        <option value="ativo">Ativo</option>
+                        <option value="planejado">Planejado</option>
+                        <option value="encerrado">Encerrado</option>
+                    </select>
+                </div>
+
+                <button type="submit">Salvar lote</button>
+            </form>
+        </section>
+
+        <!-- LISTA DE LOTES -->
+        <section class="lista-lotes">
+            <h2>Lotes Cadastrados</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Lote</th>
+                        <th>Campanha</th>
+                        <th>Quantidade</th>
+                        <th>Vendido</th>
+                        <th>Preço/L</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabela-lotes">
+                    {% for lote in lotes %}
+
+                    <tr>
+                        <td>{{ lote.nome }}</td>
+                        <td>{{ lote.campanha.nome }}</td>
+                        <td>{{ lote.quantidade }}L</td>
+                        <td>{{ lote.vendido}}L</td>
+                        <td>R$ {{ lote.preco_litro }}</td>
+                        <td><span class="status {{ lote.status }}"> {{ lote.get_status_display }}</span></td>
+                        <td colspan="6">Nenhum lote cadastrado</td>
+                    </tr>
+
+                    {% empty %}
+                    
+                    <tr>
+                        <td coldspan="6">Nenhum lote cadastrado</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+        <!-- REGRA DE NEGÓCIO -->
+        <section class="alertas">
+            <h2>Regra de funcionamento</h2>
+            <p>Apenas um lote deve permanecer ativo por vez. Quando a quantidade vendida do lote atual atingir sua meta,
+                o sistema deverá encerrar esse lote e ativar automaticamente o próximo.</p>
+
+            <a href="{% url 'verificar_lotes' %}" class="botao">Verificar troca de lote</a>
+        </section>
+
+        <!-- NAVEGAÇÃO -->
+        <section class="navegacao-dashboard">
+            <a href="dashboard.html" class="botao">Voltar para o dashboard</a>
+        </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <p>Projeto acadêmico - 2026</p>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+
+</html>

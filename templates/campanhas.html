@@ -1,0 +1,135 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campanhas - Pré-Venda de Chopp</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header>
+        <h1>Gerenciamento de Campanhas</h1>
+        <p>Gerencie as campanhas de pré-venda de chopp de vinho.</p>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main>
+        {% if messages %}
+            <section class="mensagens">
+                {% for message in messages %}
+                <p class="mensagem {{ message.tags }}">
+                    {{ message }}
+                </p>
+                {% endfor %}
+            </section>
+        {% endif %}
+
+        <!-- APRESENTAÇÃO -->
+        <section class="painel-resumo">
+            <h2>Campanhas de Pré-Venda</h2>
+            <p>Área reservada para o cadastro de novas campanhas, definição de produtos vendidos e acompanhamento do
+                status de cada pré-venda.
+            </p>
+        </section>
+
+        <!-- FORMULÁRIO DE CADASTRO DE CAMPANHA -->
+        <section class="formulario-campanha">
+            <h2>Cadastrar Nova Campanha</h2>
+
+            <form method="POST" action="{% url 'campanhas' %}">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="nome-campanha">Nome da campanha:</label>
+                    <input type="text"
+                            id="nome-campanha"
+                            name="nome"
+                            placeholder="Ex: Pré-Venda Chopp de Vinho Branco">
+                </div>
+
+                <div class="form-group">
+                    <label for="produto">Produto:</label>
+                    <select name="produto" id="produto">
+                        <option value="">Selecione um produto</option>
+                        <option value="vinho-branco">Chopp de Vinho Branco</option>
+                        <option value="vinho-tinto">Chopp de Vinho Tinto</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantidade-total">Quantidade total em litros:</label>
+                    <input type="number" id="quantidade-total" name="quantidade_total" placeholder="Ex: 1000">
+                </div>
+
+                <div class="form-group">
+                    <label for="data-inicio">Data de início:</label>
+                    <input type="date" id="data-inicio" name="data_inicio">
+                </div>
+
+                <div class="form-group">
+                    <label for="data-fim">Data de encerramento:</label>
+                    <input type="date" id="data-fim" name="data_fim">
+                </div>
+
+                <button type="submit">Salvar campanha</button>
+            </form>
+        </section>
+
+        <!-- LISTA DE CAMPANHAS -->
+        <section class="lista-campanhas">
+            <h2>Campanhas Cadastradas</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Campanha</th>
+                        <th>Produto</th>
+                        <th>Total</th>
+                        <th>Vendido</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for campanha in campanhas %}
+                     <tr>
+                        <td>{{ campanha.nome }}</td>
+                        <td>{{ campanha.produto }}</td>
+                        <td>{{ campanha.quantidade_total }}L</td>
+                        <td>-</td>
+                        <td>Em andamento</td>
+                     </tr>
+
+                    {% empty %}
+                     <tr>
+                        <td colspan="5">
+                            Nenhuma campanha cadastrada
+                        </td>
+                     </tr>
+                     
+                    {% endfor %} 
+                </tbody>
+            </table>
+        </section>
+
+        <!-- NAVEGAÇÃO -->
+        <section class="navegacao-dashboard">
+            <a href="dashboard.html" class="botao">Voltar para o dashboard</a>
+        </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <p>Projeto acadêmico - 2026</p>
+    </footer>
+
+    <script src="./js/script.js"></script>
+</body>
+
+</html>

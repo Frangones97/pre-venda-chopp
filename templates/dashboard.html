@@ -1,0 +1,135 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Pré-Venda de Chopp</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header>
+        <h1>Dashboard Administrativo</h1>
+        <p>Acompanhe o desempenho da pré-venda em tempo real.</p>
+    </header>
+
+    <!-- PRINCIPAL -->
+    <main>
+
+        <!-- Apresentação -->
+        <section class="painel-resumo">
+            <h2>Visão Geral da Campanha</h2>
+            <p>Área interna da empresa para acompanhar lotes, vendas e pedidos.</p>
+        </section>
+
+        <!-- CARDS DE RESUMO -->
+        <section class="cards-dashboard">
+            <article class="card">
+                <h3>Campanha Ativa</h3>
+                <p>{{ campanha.nome }}</p>
+            </article>
+
+            <article class="card">
+                <h3>Lote Atual</h3>
+                <p>{{ lote_ativo.nome }}</p>
+            </article>
+
+            <article class="card">
+                <h3>Total Vendido</h3>
+                <p>{{ total_vendido }}L</p>
+            </article>
+
+            <article class="card">
+                <h3>Meta Total</h3>
+                <p>{{ meta_total }}L</p>
+            </article>
+
+            <article class="card">
+            <h3>Faturamento Parcial</h3>
+            <p>R$ {{ faturamento_parcial }}</p>
+            </article>
+        </section>    
+
+        <!-- INFORMAÇÕES DA CAMPANHA -->
+        <section class="info-dashboard">
+            <h2>Informações da Campanha</h2>
+            <p><strong>Produto:</strong> {{ campanha.produto }}</p>
+            <p><strong>Preço Atual:</strong>R$ {{ lote_ativo.preco_litro }} por litro</p>
+            <p><strong>Lote atual:</strong> {{ lote_ativo.nome }}</p>
+            <p><strong>Status da Campanha:</strong>Em andamento</p>
+
+            <div class="progresso">
+                <p>Progresso total da campanha:</p>
+                <progress value="{{ total_vendido }}" max="{{ meta_total }}"></progress>
+                <p>{{ total_vendido }}L vendidos de {{ meta_total }}L</p>
+            </div>
+        </section>
+
+        <!-- TABELA DE PEDIDOS RECENTES -->
+        <section class="pedidos-recentes">
+            <h2>Pedidos Recentes</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Produto</th>
+                        <th>Quantidade</th>
+                        <th>Valor</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>João Silva</td>
+                        <td>Chopp de Vinho Branco</td>
+                        <td>50L</td>
+                        <td>R$ 500,00</td>
+                    </tr>
+
+                    <tr>
+                        <td>Maria Souza </td>
+                        <td> Chopp de Vinho Branco</td>
+                        <td>30L</td>
+                        <td>R$ 300,00</td>
+                    </tr>
+
+                    <tr>
+                        <td>Carlos Lima</td>
+                        <td>Chopp de Vinho Branco</td>
+                        <td>20L</td>
+                        <td>R$ 200,00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ALERTAS / NOTIFICAÇÕES -->
+        <section class="alertas">
+            <h2>Alertas do Sistema</h2>
+            <p>O lote atual ainda está disponível.</p>
+            <p>Quando a meta de 300L for atingida, o próximo lote deverá ser liberado automáticamente.</p>
+        </section>
+
+        <!-- NAVEGAÇÃO -->
+         <section class="navegacao-dashboard">
+            <a href="index.html" class="botao">Voltar para a página inicial</a>
+         </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+     <footer>
+        <p>Projeto acadêmico - 2026</p>
+     </footer>
+
+     <script src="./js/script.js"></script>
+</body>
+
+</html>

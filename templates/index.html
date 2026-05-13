@@ -1,0 +1,61 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protótipo Pré-Venda de Chopp</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <!-- CABEÇALHO -->
+    <header>
+        <h1>Pré-Venda de Chopp</h1>
+        <p>Garanta seu barril antes que acabe!</p>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main>
+
+    <!-- SEÇÃO DE CAMPANHA -->
+        <section class="campanha">
+
+            <h2>Campanha de Pré-Venda - Chopp de Vinho</h2>
+            
+        <div class="descricao-campanha">
+            <p><strong>Produto:</strong> Chopp de Vinho Branco</p>
+            <p><strong>Atenção:</strong> Os preços dos lotes aumentam conforme eles são vendidos. Então não perca tempo e garanta já o seu!</p>
+        </div>
+
+            <!-- STATUS DA PRÉ-VENDA -->
+             <div class="info-campanha">
+                <p><strong>Lote atual:</strong> Lote 1</p>
+                <p><strong>Preço atual:</strong> R$ 10,00 / litro</p>
+                <p><strong>Disponível no Lote atual:</strong> 200L restantes</p>
+             </div>
+
+             <!-- BARRA DE PROGRESSO -->
+              <div class="progresso">
+                <p>Progresso da campanha:</p>
+                <progress value="100" max="1000"></progress>
+                <p>100L vendidos de 1000L</p>
+              </div>
+
+              <!-- BOTÃO -->
+               <div class="acao">
+                <a href="campanha.html" class="botao"> Ver detalhes / Comprar</a>
+                </a>
+               </div>
+        </section>
+    </main>
+    
+    <!-- RODAPÉ -->
+    <footer>
+        <p>Projeto acadêmico - 2026</p>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

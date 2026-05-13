@@ -1,0 +1,79 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprar - Pré-Venda de Chopp de Vinho</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+    
+    <header>
+        <h1>Realizar Pedido</h1>
+        <p>Faça sua compra no lote atualmente disponível.</p>
+    </header>
+
+    <main>
+        
+        {% if messages %}
+         <section class="mensagens">
+            {% for message in messages %}
+                <p class="mensagem {{ message.tags }}">{{ message }}</p>
+            {% endfor %}    
+         </section>
+        {% endif %}
+        
+        {% if lote_ativo %}
+            <section class="info-venda">
+                <h2>Lote disponível</h2>
+                <p><strong>Lote atual:</strong> {{ lote_ativo.nome }}</p>
+                <p><strong>Campanha:</strong> {{ lote_ativo.campanha.nome }}</p>
+                <p><strong>Preço por litro:</strong> R$ {{ lote_ativo.preco_litro }}</p>
+                <p><strong>Vendido:</strong> {{ lote_ativo.vendido }}L de {{ lote_ativo.quantidade }}L</p>
+            </section>
+
+            <section class="formulario-compra">
+                <h2>Dados do Pedido</h2>
+
+                <form method="POST" action="{% url 'comprar' %}">
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        <label for="nome_cliente">Nome do comprador:</label>
+                        <input type="text" id="nome_cliente" name="nome_cliente" placeholder="Digite seu nome">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email_cliente">E-mail:</label>
+                        <input type="email" id="email_cliente" name="email_cliente" placeholder="Digite seu e-mail">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantidade_litros">Quantidade em litros:</label>
+                        <input type="number" id="quantidade_litros" name="quantidade_litros" placeholder="Ex: 50">
+                    </div>
+
+                    <button type="submit">Enviar pedido</button>
+                </form>
+            </section>
+        {% else %}
+            <section class="alertas">
+                <h2>Nenhum lote ativo</h2>
+                <p>No momento não há lotes disponíveis para compra.</p>
+            </section>
+        {% endif %}
+        
+        <section class="navegacao-dashboard">
+            <a href="{% url 'index' %}" class="botao">Voltar para a página inicial</a>
+        </section>
+
+    </main>
+
+    <footer>
+        <p></p>Projeto acadêmico - 2026</p>
+    </footer>
+</body>
+</html>
