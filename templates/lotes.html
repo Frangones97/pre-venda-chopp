@@ -109,7 +109,6 @@
                         <td>{{ lote.vendido}}L</td>
                         <td>R$ {{ lote.preco_litro }}</td>
                         <td><span class="status {{ lote.status }}"> {{ lote.get_status_display }}</span></td>
-                        <td colspan="6">Nenhum lote cadastrado</td>
                     </tr>
 
                     {% empty %}
@@ -133,7 +132,7 @@
 
         <!-- NAVEGAÇÃO -->
         <section class="navegacao-dashboard">
-            <a href="dashboard.html" class="botao">Voltar para o dashboard</a>
+            <a href="{% url 'dashboard' %}" class="botao">Voltar para o dashboard</a>
         </section>
     </main>
 

@@ -76,7 +76,7 @@
                 <p><strong>Produto:</strong> {{ campanha.produto }}</p>
                 <p><strong>Preço Atual:</strong> R$ {{ lote_ativo.preco_litro }} por litro</p>
                 <p><strong>Lote atual:</strong> {{ lote_ativo.nome }}</p>
-                <p><strong>Status da Campanha:</strong>Em andamento</p>
+                <p><strong>Status da Campanha:</strong> Em andamento</p>
 
                 <div class="progresso">
                     <p>Progresso total da campanha:</p>
@@ -139,6 +139,8 @@
         <!-- NAVEGAÇÃO -->
          <section class="navegacao-dashboard">
             <a href="{% url 'index' %}" class="botao">Voltar para a página inicial</a>
+            <a href="{% url 'campanhas' %}" class="botao">Cadastro de Campanhas</a>
+            <a href="{% url 'lotes' %}" class="botao">Cadastro de Lotes</a>
          </section>
 
     </main>
